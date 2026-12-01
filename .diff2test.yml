@@ -1,0 +1,6 @@
+test_command: "python -m pytest {test_path} -q"
+profile: python-fastapi
+provider: github
+base_ref: origin/main
+exclude:
+  - "tests/**"
