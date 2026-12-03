@@ -7,7 +7,6 @@ on:
 permissions:
   contents: read
   pull-requests: write
-  models: read
 
 jobs:
   diff2test:
@@ -26,7 +25,11 @@ jobs:
         run: python -m pip install --quiet -e ".[dev]"
 
       - name: Run diff2test
-        uses: mehmetakifkucukkaya/diff2test@main
+        uses: mehmetakifkucukkaya/diff2test@v0
         with:
           mode: comment
+          provider: deepseek
+          model: deepseek-chat
+          api-key: ${{ secrets.DEEPSEEK_API_KEY }}
+          quality-check: "true"
           fail-on-error: "false"
